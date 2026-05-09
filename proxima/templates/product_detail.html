@@ -1,0 +1,42 @@
+{% extends "platform.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm custom-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+            {% else %}
+                <div class="p-5 text-center bg-light">
+                    Нет изображения
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h1 class="mb-2">{{ product.name }}</h1>
+        <p class="text-muted mb-2">{{ product.category.name }}</p>
+        <p class="fw-bold fs-4 mb-3">{{ product.price }} ₽</p>
+        <p class="mb-4">{{ product.description }}</p>
+
+        <h5 class="mb-3">Характеристики</h5>
+        <ul class="list-group mb-4">
+            {% for spec in product.specifications.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ spec.name }}</span>
+                    <span class="fw-semibold">{{ spec.value }}</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item">Характеристики отсутствуют</li>
+            {% endfor %}
+        </ul>
+
+        <div class="d-flex gap-2">
+            <a href="#" class="btn btn-primary">В корзину</a>
+            <a href="{% url 'catalog' %}" class="btn btn-outline-primary">Назад в каталог</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends "platform.html" %}
+
+{% block title %}
+Главная
+{% endblock %}
+
+{% block content %}
+
+<!-- Главный баннер -->
+<div class="p-5 mb-5 bg-dark text-white rounded-4 shadow">
+
+    <div class="container-fluid py-4">
+
+        <h1 class="display-5 fw-bold">
+            TechStore
+        </h1>
+
+        <p class="col-md-8 fs-5">
+            Продажа компьютерных комплектующих,
+            диагностика и ремонт техники.
+        </p>
+
+        <button class="btn btn-primary btn-lg">
+            Перейти в каталог
+        </button>
+
+    </div>
+</div>
+
+<!-- Преимущества -->
+<div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100 p-3">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-cpu fs-1 mb-3"></i>
+
+                <h4>
+                    Комплектующие
+                </h4>
+
+                <p>
+                    Большой выбор видеокарт,
+                    процессоров, SSD и периферии.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100 p-3">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-tools fs-1 mb-3"></i>
+
+                <h4>
+                    Ремонт техники
+                </h4>
+
+                <p>
+                    Диагностика и ремонт
+                    персональных компьютеров и ноутбуков.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100 p-3">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-truck fs-1 mb-3"></i>
+
+                <h4>
+                    Быстрая доставка
+                </h4>
+
+                <p>
+                    Удобное оформление заказов
+                    и оперативная доставка товаров.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Популярные товары -->
+<h2 class="mb-4">
+    Популярные товары
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100">
+
+            <img src="https://picsum.photos/400/250"
+                 class="card-img-top"
+                 alt="Товар">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Видеокарта RTX 4060
+                </h5>
+
+                <p class="card-text">
+                    Современная игровая видеокарта
+                    для высокопроизводительных систем.
+                </p>
+
+                <button class="btn btn-primary">
+                    Подробнее
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100">
+
+            <img src="https://picsum.photos/401/250"
+                 class="card-img-top"
+                 alt="Товар">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    SSD NVMe 1TB
+                </h5>
+
+                <p class="card-text">
+                    Высокая скорость загрузки
+                    системы и приложений.
+                </p>
+
+                <button class="btn btn-primary">
+                    Подробнее
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card custom-card h-100">
+
+            <img src="https://picsum.photos/402/250"
+                 class="card-img-top"
+                 alt="Товар">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Игровая клавиатура
+                </h5>
+
+                <p class="card-text">
+                    Механическая клавиатура
+                    с RGB-подсветкой.
+                </p>
+
+                <button class="btn btn-primary">
+                    Подробнее
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
