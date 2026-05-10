@@ -32,15 +32,23 @@
                     <a class="nav-link" href="{% url 'catalog' %}">Каталог</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Диагностика</a>
+                    <a class="nav-link" href="{%url 'diagnostics' %}">Диагностика</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Контакты</a>
+                    <a class="nav-link" href="{%url 'psu_calculator' %}">Калькулятор мощности БП</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{%url 'contacts' %}">Контакты</a>
                 </li>
             </ul>
 
-            <a href="#" class="btn btn-primary">
-                <i class="bi bi-cart"></i> Корзина
+            <a href="{% url 'cart_detail' %}" class="btn btn-primary position-relative">
+                 <i class="bi bi-cart"></i> Корзина
+                 {% if cart|length > 0 %}
+                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ cart|length }}
+                </span>
+                {% endif %}
             </a>
         </div>
     </div>
@@ -54,6 +62,7 @@
     <div class="container text-center">
         <p class="mb-1">© 2026 TechStore</p>
         <small>Продажа компьютерных комплектующих и ремонт техники</small>
+        <p class="mb-2">Max | VK | TG</p>
     </div>
 </footer>
 

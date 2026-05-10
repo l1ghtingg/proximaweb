@@ -1,0 +1,72 @@
+{% extends "platform.html" %}
+
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm custom-card border-0 h-100">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="mb-4">Контакты</h1>
+
+                <p class="lead mb-4">
+                    Мы находимся в Рязани и работаем с клиентами по вопросам покупки
+                    комплектующих, диагностики и консультации по технике.
+                </p>
+
+                <div class="mb-4">
+                    <h5 class="mb-2">Адрес</h5>
+                    <p class="mb-0">
+                        г. Рязань,
+                        <a href="https://yandex.ru/profile/1109873333?lang=ru" target="_blank" rel="noopener noreferrer">
+                            пр. Шабулина, 25
+                        </a>
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="mb-2">Режим работы</h5>
+                    <p class="mb-0">Ежедневно: 09:00 — 18:00</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="mb-2">Связь</h5>
+                    <p class="mb-1">Телефон: +7 (999) 123-45-67</p>
+                    <p class="mb-0">Почта: info@techstore.ru</p>
+                </div>
+
+                <div class="alert alert-light border mt-4 mb-0">
+                    Вы можете приехать к нам лично или оставить заявку через форму,
+                    и мы свяжемся с вами в ближайшее время.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm custom-card border-0 h-100">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="mb-4">Форма обратной связи</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+    <label for="id_customer_phone" class="form-label">Номер телефона</label>
+    {{ form.customer_phone }}
+</div>
+
+<div class="mb-3">
+    <label for="id_description" class="form-label">Комментарий</label>
+    {{ form.description }}
+</div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Отправить
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

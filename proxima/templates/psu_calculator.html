@@ -1,0 +1,60 @@
+{% extends "platform.html" %}
+{% block title %}Калькулятор БП{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm custom-card border-0">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="mb-3">Калькулятор мощности блока питания</h1>
+                <p class="text-muted mb-4">
+                    Подберите рекомендуемую мощность БП для вашего компьютера.
+                </p>
+
+                <form method="post" class="row g-3">
+                    {% csrf_token %}
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.cpu.label }}</label>
+                        {{ form.cpu }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.gpu.label }}</label>
+                        {{ form.gpu }}
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.ssd_count.label }}</label>
+                        {{ form.ssd_count }}
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.ram_count.label }}</label>
+                        {{ form.ram_count }}
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.fan_count.label }}</label>
+                        {{ form.fan_count }}
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            Рассчитать
+                        </button>
+                    </div>
+                </form>
+
+                {% if result %}
+                <div class="alert alert-success mt-4 mb-0">
+                    <div><strong>Базовое потребление:</strong> {{ result.base }} Вт</div>
+                    <div><strong>С запасом:</strong> {{ result.with_reserve }} Вт</div>
+                    <div><strong>Рекомендуемый БП:</strong> {{ result.recommended }} Вт</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,4 +1,5 @@
 {% extends "platform.html" %}
+{% load static %}
 
 {% block title %}
 Главная
@@ -6,183 +7,103 @@
 
 {% block content %}
 
-<!-- Главный баннер -->
 <div class="p-5 mb-5 bg-dark text-white rounded-4 shadow">
-
     <div class="container-fluid py-4">
-
-        <h1 class="display-5 fw-bold">
-            TechStore
-        </h1>
-
+        <h1 class="display-5 fw-bold">TechStore</h1>
         <p class="col-md-8 fs-5">
             Продажа компьютерных комплектующих,
             диагностика и ремонт техники.
         </p>
-
-        <button class="btn btn-primary btn-lg">
+        <a href="{% url 'catalog' %}" class="btn btn-primary btn-lg">
             Перейти в каталог
-        </button>
-
+        </a>
     </div>
 </div>
 
-<!-- Преимущества -->
 <div class="row g-4 mb-5">
-
     <div class="col-md-4">
-
         <div class="card custom-card h-100 p-3">
-
             <div class="card-body text-center">
-
                 <i class="bi bi-cpu fs-1 mb-3"></i>
-
-                <h4>
-                    Комплектующие
-                </h4>
-
-                <p>
-                    Большой выбор видеокарт,
-                    процессоров, SSD и периферии.
-                </p>
-
+                <h4>Комплектующие</h4>
+                <p>Большой выбор видеокарт, процессоров, SSD и периферии.</p>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-
         <div class="card custom-card h-100 p-3">
-
             <div class="card-body text-center">
-
                 <i class="bi bi-tools fs-1 mb-3"></i>
-
-                <h4>
-                    Ремонт техники
-                </h4>
-
-                <p>
-                    Диагностика и ремонт
-                    персональных компьютеров и ноутбуков.
-                </p>
-
+                <h4>Ремонт техники</h4>
+                <p>Диагностика и ремонт персональных компьютеров и ноутбуков.</p>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-
         <div class="card custom-card h-100 p-3">
-
             <div class="card-body text-center">
-
                 <i class="bi bi-truck fs-1 mb-3"></i>
-
-                <h4>
-                    Быстрая доставка
-                </h4>
-
-                <p>
-                    Удобное оформление заказов
-                    и оперативная доставка товаров.
-                </p>
-
+                <h4>Быстрая доставка</h4>
+                <p>Удобное оформление заказов и оперативная доставка товаров.</p>
             </div>
         </div>
     </div>
-
 </div>
 
-<!-- Популярные товары -->
-<h2 class="mb-4">
-    Популярные товары
-</h2>
+<h2 class="mb-4">Популярные товары</h2>
 
 <div class="row g-4">
-
+    {% for product in products %}
     <div class="col-md-4">
+        <div class="card custom-card h-100 shadow-sm">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static 'images/no-image.png' %}" class="card-img-top" alt="Нет изображения">
+            {% endif %}
 
-        <div class="card custom-card h-100">
-
-            <img src="https://picsum.photos/400/250"
-                 class="card-img-top"
-                 alt="Товар">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Видеокарта RTX 4060
-                </h5>
-
-                <p class="card-text">
-                    Современная игровая видеокарта
-                    для высокопроизводительных систем.
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text text-muted mb-2">
+                    {{ product.category.name }}
                 </p>
 
-                <button class="btn btn-primary">
-                    Подробнее
-                </button>
+                {% with first_spec=product.specifications.all|first %}
+                    <p class="card-text">
+                        {% if first_spec %}
+                            {{ first_spec.name }}: {{ first_spec.value }}
+                        {% else %}
+                            Характеристики пока не указаны
+                        {% endif %}
+                    </p>
+                {% endwith %}
 
+                <div class="mt-auto">
+                    <p class="fw-bold fs-5 mb-1">{{ product.price }} ₽</p>
+                    <p class="mb-3">
+                        {% if product.stock_quantity > 0 %}
+                            <span class="badge bg-success">В наличии: {{ product.stock_quantity }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">Нет в наличии</span>
+                        {% endif %}
+                    </p>
+
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-primary w-100">
+                        Подробнее
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-
-    <div class="col-md-4">
-
-        <div class="card custom-card h-100">
-
-            <img src="https://picsum.photos/401/250"
-                 class="card-img-top"
-                 alt="Товар">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    SSD NVMe 1TB
-                </h5>
-
-                <p class="card-text">
-                    Высокая скорость загрузки
-                    системы и приложений.
-                </p>
-
-                <button class="btn btn-primary">
-                    Подробнее
-                </button>
-
-            </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">
+            Товары пока не добавлены.
         </div>
     </div>
-
-    <div class="col-md-4">
-
-        <div class="card custom-card h-100">
-
-            <img src="https://picsum.photos/402/250"
-                 class="card-img-top"
-                 alt="Товар">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Игровая клавиатура
-                </h5>
-
-                <p class="card-text">
-                    Механическая клавиатура
-                    с RGB-подсветкой.
-                </p>
-
-                <button class="btn btn-primary">
-                    Подробнее
-                </button>
-
-            </div>
-        </div>
-    </div>
-
+    {% endfor %}
 </div>
 
 {% endblock %}

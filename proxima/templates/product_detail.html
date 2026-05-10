@@ -2,40 +2,60 @@
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
-<div class="row g-4">
-    <div class="col-md-5">
-        <div class="card shadow-sm custom-card">
+<div class="row g-4 align-items-start">
+    <div class="col-lg-5">
+        <div class="card custom-card shadow-sm border-0 overflow-hidden">
             {% if product.image %}
-                <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+                <img src="{{ product.image.url }}" class="img-fluid w-100" alt="{{ product.name }}" style="object-fit: cover; max-height: 500px;">
             {% else %}
-                <div class="p-5 text-center bg-light">
+                <div class="p-5 text-center bg-light" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
                     Нет изображения
                 </div>
             {% endif %}
         </div>
     </div>
 
-    <div class="col-md-7">
-        <h1 class="mb-2">{{ product.name }}</h1>
-        <p class="text-muted mb-2">{{ product.category.name }}</p>
-        <p class="fw-bold fs-4 mb-3">{{ product.price }} ₽</p>
-        <p class="mb-4">{{ product.description }}</p>
+    <div class="col-lg-7">
+        <div class="card custom-card shadow-sm border-0 h-100">
+            <div class="card-body p-4 p-md-5">
+                <div class="mb-3">
+                    <span class="badge bg-secondary mb-2">
+                        {{ product.category.name|default:"Без категории" }}
+                    </span>
+                    <h1 class="mb-2">{{ product.name }}</h1>
+                </div>
 
-        <h5 class="mb-3">Характеристики</h5>
-        <ul class="list-group mb-4">
-            {% for spec in product.specifications.all %}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{ spec.name }}</span>
-                    <span class="fw-semibold">{{ spec.value }}</span>
-                </li>
-            {% empty %}
-                <li class="list-group-item">Характеристики отсутствуют</li>
-            {% endfor %}
-        </ul>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <span class="fs-3 fw-bold">{{ product.price }} ₽</span>
 
-        <div class="d-flex gap-2">
-            <a href="#" class="btn btn-primary">В корзину</a>
-            <a href="{% url 'catalog' %}" class="btn btn-outline-primary">Назад в каталог</a>
+                    {% if product.stock_quantity > 0 %}
+                        <span class="badge bg-success fs-6">В наличии: {{ product.stock_quantity }}</span>
+                    {% else %}
+                        <span class="badge bg-danger fs-6">Нет в наличии</span>
+                    {% endif %}
+                </div>
+
+                <p class="mb-4 text-muted">{{ product.description }}</p>
+
+                <h5 class="mb-3">Характеристики</h5>
+                <ul class="list-group list-group-flush mb-4 border rounded-3 overflow-hidden">
+                    {% for spec in product.specifications.all %}
+                        >
+                            <span class="text-muted">{{ spec.name }}</span>
+                            <span class="fw-semibold">{{ spec.value }}</span>
+                        </li>
+                    {% empty %}
+                        >Характеристики отсутствуют</li>
+                    {% endfor %}
+                </ul>
+                <div class="d-flex gap-2">
+                    {% if product.stock_quantity > 0 %}
+        <a href="{% url 'cart_add' product.id %}" class="btn btn-primary w-75">В корзину</a>
+        {% else %}
+        <button class="btn btn-secondary w-100" disabled>Нет в наличии</button>
+        {% endif %}
+    <a href="{% url 'catalog' %}" class="btn btn-outline-primary">Назад в каталог</a></div>
+            </div>
         </div>
     </div>
 </div>

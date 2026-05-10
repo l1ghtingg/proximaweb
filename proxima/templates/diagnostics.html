@@ -1,0 +1,63 @@
+{% extends "platform.html" %}
+
+{% block title %}Диагностика{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm custom-card h-100 border-0">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="mb-4">Диагностика и консультация</h1>
+
+                <p class="lead">
+                    Мы помогаем определить причину неисправности компьютера, монитора,
+                    комплектующих и другой техники, а также подбираем подходящее оборудование
+                    под ваши задачи.
+                </p>
+
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">Проводим первичную диагностику неисправностей.</li>
+                    <li class="list-group-item">Помогаем подобрать комплектующие под бюджет и задачи.</li>
+                    <li class="list-group-item">Консультируем по ремонту, апгрейду и замене деталей.</li>
+                    <li class="list-group-item">Принимаем заявки на техническое обслуживание.</li>
+                </ul>
+
+                <h4 class="mt-4 mb-3">Немного о компании</h4>
+                <p class="mb-0">
+                    TechStore — это небольшой магазин компьютерных комплектующих и сервис по
+                    обслуживанию техники. Мы работаем с розничными клиентами, помогаем с подбором
+                    деталей, ремонтом и настройкой оборудования. Наша задача — сделать обращение
+                    простым: вы оставляете заявку, а специалист связывается с вами для уточнения
+                    деталей.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm custom-card border-0 h-100">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="mb-4">Оставить заявку</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_customer_phone" class="form-label">Номер телефона</label>
+                        {{ form.customer_phone }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_description" class="form-label">Комментарий</label>
+                        {{ form.description }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

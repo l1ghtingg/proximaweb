@@ -1,0 +1,82 @@
+{% extends "platform.html" %}
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Корзина</h1>
+
+{% if cart|length == 0 %}
+    <div class="alert alert-warning">
+        Корзина пуста.
+    </div>
+{% else %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Цена</th>
+                                <th>Кол-во</th>
+                                <th>Сумма</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.price }} ₽</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.total_price }} ₽</td>
+                                <td>
+                                    <a href="{% url 'cart_remove' item.product.id %}" class="btn btn-sm btn-outline-danger">
+                                        Удалить
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="{% url 'catalog' %}" class="btn btn-outline-primary">
+                    Продолжить покупки
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">Оформление заявки</h4>
+
+                <p class="fs-5">
+                    <strong>Итого:</strong> {{ cart.get_total_price }} ₽
+                </p>
+
+                <form method="post" action="{% url 'cart_checkout' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="customer_phone">Номер телефона</label>
+                        <input type="text" name="customer_phone" id="customer_phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Комментарий</label>
+                        <textarea name="description" id="description" class="form-control" rows="4" placeholder="Напишите пожелания к заказу"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Оформить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
